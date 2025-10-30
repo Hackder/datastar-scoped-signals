@@ -7,7 +7,7 @@ templ Switch(id string) {
 		id={ id }
 		class="rounded-full bg-gray-200 w-24 h-10 flex p-1"
 		data-scope
-		data-on-click="@scopedSet('on', !@scoped('on'))"
+		data-on:click="@scopedSet('on', !@scoped('on'))"
 		data-class="{'flex-row': !@scoped('on'), 'flex-row-reverse': @scoped('on')}"
 	>
 		<div class="rounded-full bg-blue-500 w-8 h-8"></div>
@@ -31,12 +31,31 @@ templ index() {
 			<button
 				class="px-4 py-2 bg-blue-500 text-white rounded"
 				data-scope
-				data-on-click="@get('/replace')"
+				data-on:click="@get('/replace')"
 				data-scoped-indicator="loading"
 			>
 				Make request
 				<span data-show="@scoped('loading')">Loading...</span>
 			</button>
+			<div class="border p-4 flex flex-col gap-4" data-scope>
+				<p>Nested scopes</p>
+				<div
+					class="rounded-full bg-gray-200 w-24 h-10 flex p-1"
+					data-on:click="@scopedSet('on', !@scoped('on'))"
+					data-class="{'flex-row': !@scoped('on'), 'flex-row-reverse': @scoped('on')}"
+				>
+					<div class="rounded-full bg-blue-500 w-8 h-8"></div>
+				</div>
+				<div class="border p-4" data-scope>
+					<div
+						class="rounded-full bg-gray-200 w-24 h-10 flex p-1"
+						data-on:click="@scopedSet('on', !@scoped('on'))"
+						data-class="{'flex-row': !@scoped('on'), 'flex-row-reverse': @scoped('on')}"
+					>
+						<div class="rounded-full bg-blue-500 w-8 h-8"></div>
+					</div>
+				</div>
+			</div>
 			<div class="flex-1"></div>
 			<pre data-json-signals></pre>
 		</body>

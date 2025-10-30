@@ -1,5 +1,7 @@
 # DataStar Scoped Signals Utilities (script.js)
 
+Compatible version: RC.6 (for earlier versions, see the RC.5 branch)
+
 Copy‑paste plugins that add **scoped signals** to plain [DataStar](https://github.com/starfederation/datastar). Not a package. Just grab `script.js` and adjust as you like.
 
 ## What It Gives You
@@ -26,7 +28,7 @@ Internally each scope gets a numeric prefix; signals are stored as `_#ds-scoped-
   <div
     data-scope
     class="rounded-full bg-gray-200 w-24 h-10 flex p-1 cursor-pointer"
-    data-on-click="@scopedSet('on', !@scoped('on'))"
+    data-on:click="@scopedSet('on', !@scoped('on'))"
     data-class="{'flex-row': !@scoped('on'), 'flex-row-reverse': @scoped('on')}"
   >
     <div class="rounded-full bg-blue-500 w-8 h-8"></div>
@@ -36,7 +38,7 @@ Internally each scope gets a numeric prefix; signals are stored as `_#ds-scoped-
   <button
     data-scope
     class="px-4 py-2 bg-blue-500 text-white rounded"
-    data-on-click="@get('/replace')"
+    data-on:click="@get('/replace')"
     data-scoped-indicator="loading"
   >
     Make request

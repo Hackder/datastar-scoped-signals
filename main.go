@@ -3,6 +3,7 @@ package main
 import (
 	"fmt"
 	"net/http"
+	"time"
 
 	"github.com/a-h/templ"
 	"github.com/starfederation/datastar-go/datastar"
@@ -15,6 +16,8 @@ func main() {
 		sse := datastar.NewSSE(w, r)
 
 		sse.PatchElements("<div id='switch-0'>Empty</div>")
+
+		time.Sleep(2 * time.Second)
 
 		sse.PatchElementTempl(Switch("switch-0"))
 	})

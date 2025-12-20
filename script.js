@@ -20,7 +20,7 @@ function getScopePrefix(el, error) {
   if (!scopeRoot) {
     // NOTE: Currently data-class reexecutes the expression after it's been removed
     // from the attribute list. Meaning, if you have an element with data-scope and
-    // data-class, when you patch if from the server to remove both attributes, data-class
+    // data-class, when you patch it from the server to remove both attributes, data-class
     // will reexecute it's expression with the MODIFIED element (without both attributes).
     // If you call @scoped('something') within the data-class expression, it may fail to
     // find a scope root, if you don't have any other ancestor with data-scope.

@@ -1,6 +1,6 @@
 # DataStar Scoped Signals Utilities (script.js)
 
-Compatible version: RC.6 (for earlier versions, see the RC.5 branch)
+Compatible version: RC.7 (for earlier versions, see the different branches)
 
 Copy‑paste plugins that add **scoped signals** to plain [DataStar](https://github.com/starfederation/datastar). Not a package. Just grab `script.js` and adjust as you like.
 
